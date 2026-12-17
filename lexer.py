@@ -38,8 +38,8 @@ class Lexer:
             elif self.current_char == '.' or self.current_char in DIGITS:
                 yield self.generate_number()
             elif self.current_char in OPERATORS:
-                self.advance()
                 yield Token(CHAR_TO_TOKEN_TYPE[self.current_char])
+                self.advance()
             else:
                 raise Exception(f"Illegal Character '{self.current_char}'")
 
@@ -62,7 +62,7 @@ class Lexer:
         if number_str.startswith('.'):
             number_str = '0' + number_str
         # If a number ends with '.' like: 123. it will be writen as 123.0
-        if number_str.endsswith('.'):
+        if number_str.endswith('.'):
             number_str = '0' + number_str
 
         return Token(TokenType.NUMBER, float(number_str))
