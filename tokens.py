@@ -18,7 +18,7 @@ class TokenType(Enum):
     MIN = 10        # &
     AVG = 11        # @
     NEGATION = 12   # ~
-    FACTORIAL = 13     # !
+    FACTORIAL = 13  # !
 
 
 @dataclass
