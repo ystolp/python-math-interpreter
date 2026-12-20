@@ -17,7 +17,7 @@ CHAR_TO_TOKEN_TYPE = {
     '&': TokenType.MIN,
     '@': TokenType.AVG,
     '~': TokenType.NEGATION,
-    '!': TokenType.FACTOR,
+    '!': TokenType.FACTORIAL,
 }
 
 class Lexer:

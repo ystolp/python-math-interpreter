@@ -88,7 +88,7 @@ class NegationNode:
         return f'~({self.node})'
 
 @dataclass
-class FactorNode:
+class FactorialNode:
     node: any
 
     def __repr__(self) -> str:
