@@ -33,7 +33,7 @@ class MultiplyNode:
         return f'({self.node_a}*{self.node_b})'
 
 @dataclass
-class DevideNode:
+class DivideNode:
     node_a: any
     node_b: any
 
