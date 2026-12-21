@@ -19,6 +19,7 @@ class TokenType(Enum):
     AVG = 11        # @
     NEGATION = 12   # ~
     FACTORIAL = 13  # !
+    SUM_DIGITS = 14 # #
 
 
 @dataclass
