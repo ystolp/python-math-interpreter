@@ -9,7 +9,7 @@ OPERATORS_TO_LEVEL = {
     3 : [TokenType.POWER],
     4 : [TokenType.MODULO],
     5 : [TokenType.MAX, TokenType.MIN, TokenType.AVG],
-    6 : [TokenType.FACTORIAL], # Unary right operators
+    6 : [TokenType.FACTORIAL, TokenType.SUM_DIGITS], # Unary right operators
     7 : [TokenType.NEGATION, TokenType.MINUS], # Unary left operators
 }
 
@@ -105,10 +105,13 @@ class Parser:
     def postfix(self):
         result = self.prefix()
 
-        while (self.current_token is not None and self.current_token.type == TokenType.FACTORIAL):
-            self.advance()
-            result = FactorialNode(result)
-
+        while (self.current_token is not None and self.current_token.type in OPERATORS_TO_LEVEL[6]):
+            if self.current_token.type == TokenType.FACTORIAL:
+                self.advance()
+                result = FactorialNode(result)
+            elif self.current_token.type == TokenType.SUM_DIGITS:
+                self.advance()
+                result = SumDigitsNode(result)
         return result
 
     # Level 7 - for left unary operators
