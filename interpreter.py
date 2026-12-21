@@ -58,7 +58,7 @@ class Interpreter:
 
     def visit_FactorialNode(self, node):
         res = round(self.visit(node.node).value, PRECISION)
-        factorial = 0
+        factorial = 1
         if res == 0:
             factorial = 1
         elif res < 0:
@@ -67,7 +67,7 @@ class Interpreter:
             raise Exception('Factorial error, factorial for floating point number')
         else:
             for i in range(1, int(res) + 1):
-                factorial += i
+                factorial *= i
         return Number(factorial)
 
 
