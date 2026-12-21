@@ -121,4 +121,11 @@ def test_fac():
     node = Parser(tokens).parse()
     assert node == FactorialNode(NumberNode(5))
 
+def test_sum_dig():
+    tokens = [
+        Token(TokenType.NUMBER, 5),
+        Token(TokenType.SUM_DIGITS),
+    ]
 
+    node = Parser(tokens).parse()
+    assert node == SumDigitsNode(NumberNode(5))

@@ -39,6 +39,7 @@ def test_numbers(num, expected):
     ("@", [Token(TokenType.AVG)]),
     ("~", [Token(TokenType.NEGATION)]),
     ("!", [Token(TokenType.FACTORIAL)]),
+    ("#", [Token(TokenType.SUM_DIGITS)])
 
 
 ])

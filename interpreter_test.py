@@ -9,7 +9,6 @@ def test_numbers():
     value = Interpreter().visit(NumberNode(86))
     assert value == Number(86)
 
-
 def test_add():
     value = Interpreter().visit(AddNode(NumberNode(100), NumberNode(10)))
     assert value == Number(110)
@@ -58,6 +57,10 @@ def test_fac():
     value = Interpreter().visit(FactorialNode(NumberNode(3)))
     assert value == Number(6)
 
+def test_sum_dig():
+    value = Interpreter().visit(SumDigitsNode(NumberNode(123)))
+    assert value == Number(6)
+
 def test_negative_factorial_err():
     with pytest.raises(Exception) as excinfo:
         value = Interpreter().visit(FactorialNode(NumberNode(-3)))
@@ -72,3 +75,8 @@ def test_zero_division_err():
     with pytest.raises(Exception) as excinfo:
         value = Interpreter().visit(DivideNode(NumberNode(8.6), NumberNode(0)))
     assert excinfo.value.args[0] == 'Division by zero error'
+
+def test_negative_sum_dig_err():
+    with pytest.raises(Exception) as excinfo:
+        value = Interpreter().visit(SumDigitsNode(NumberNode(-123)))
+    assert excinfo.value.args[0] == 'SumDigits error, can\'t sum for negative number'
