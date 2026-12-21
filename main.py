@@ -25,6 +25,7 @@ def helper():
         '"&" - Minimum - a&b -> returns the lower value between a and b' + '\n' +
         '"@" - Average - a@b -> returns the average value between a and b' + '\n' +
         '"~" - Negation - ~a -> returns the opposite signed value of a (works with -a to)' + '\n' +
+        '"#" - SumDigits - a# -> returns the sum of the digits in "a" (works with floating point)' + '\n' +
         'Type "quit" or "q" to exit.' + '\n' +
         'Type "help" or "h" for list of operations.' + '\n'
     )
