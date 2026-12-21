@@ -101,3 +101,10 @@ class MinusNode:
 
     def __repr__(self) -> str:
         return f'(-{self.node})'
+
+@dataclass
+class SumDigitsNode:
+    node: any
+
+    def __repr__(self) -> str:
+        return f'sum({self.node})'
