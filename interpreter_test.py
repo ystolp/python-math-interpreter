@@ -1,7 +1,9 @@
 import pytest
-from nodes import *
+
 from interpreter import Interpreter
+from nodes import *
 from values import Number
+
 
 def test_numbers():
     value = Interpreter().visit(NumberNode(86))

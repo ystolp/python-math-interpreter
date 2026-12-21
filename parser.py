@@ -1,8 +1,6 @@
 # The parser parses the tokens into nodes and builds a tree acording to the priority level of the operators
-from tokens import TokenType
 from nodes import *
-
-
+from tokens import TokenType
 
 # Maps groups of operators to their priority level
 OPERATORS_TO_LEVEL = {

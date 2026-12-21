@@ -38,12 +38,12 @@ class Interpreter:
     def visit_MaxNode(self, node):
         res1 = self.visit(node.node_a).value
         res2 = self.visit(node.node_b).value
-        return Number(round((res1 if res1 > res2 else res2), PRECISION))
+        return Number(round((max(res2, res1)), PRECISION))
 
     def visit_MinNode(self, node):
         res1 = self.visit(node.node_a).value
         res2 = self.visit(node.node_b).value
-        return Number(round((res1 if res1 < res2 else res2), PRECISION))
+        return Number(round((min(res2, res1)), PRECISION))
 
     def visit_AVGNode(self, node):
         res1 = self.visit(node.node_a).value

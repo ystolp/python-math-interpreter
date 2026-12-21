@@ -1,5 +1,6 @@
 # The Lexer convertes the raw user input into iterable of tokens
 from tokens import Token, TokenType
+
 WHITESPACE = ' \t\n'
 DIGITS = '0123456789'
 

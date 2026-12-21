@@ -1,7 +1,7 @@
-import pytest
+from nodes import *
 from parser import Parser
 from tokens import Token, TokenType
-from nodes import *
+
 
 def test_empty():
     tokens = []

@@ -1,6 +1,7 @@
 # A file containing all the node kinds for the operator order tree
 from dataclasses import dataclass
 
+
 @dataclass
 class NumberNode:
     value: float

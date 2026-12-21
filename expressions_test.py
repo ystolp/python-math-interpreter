@@ -1,10 +1,8 @@
 import pytest
+
+from interpreter import Interpreter
 from lexer import Lexer
 from parser import Parser
-from interpreter import Interpreter
-from values import Number
-
-
 
 
 def test_syntax_error():
