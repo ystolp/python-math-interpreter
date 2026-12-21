@@ -123,6 +123,9 @@ class Parser:
             self.advance()
             return MinusNode(self.prefix())
 
+        # Syntax note: putting ~ after a number (like: 2~, 2~+3) is invalid syntax,
+        # tilda does not support number on it's left side, only another operator (for now atleast).
+        # This works: 2+~-3 (=5)
         if token.type == TokenType.NEGATION:
             if self.in_negation:
                 self.raise_error()
