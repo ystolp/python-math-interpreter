@@ -70,4 +70,21 @@ class Interpreter:
                 factorial *= i
         return Number(factorial)
 
+    def visit_SumDigitsNode(self, node):
+        def sum_digits(num: int | float) -> int:
+            sum = 0
+            if num < 0:
+                return 0
+            for i in str(num):
+                if i == '.':
+                    continue
+                sum += int(i)
+            return sum
+        res = round(self.visit(node.node).value, PRECISION)
+        if res < 0:
+            raise Exception('SumDigits error, can\'t sum for negative number')
+        else:
+            sum = sum_digits(res)
+        return Number(sum)
+
 
