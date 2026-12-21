@@ -48,3 +48,8 @@ def test_operators(operator, expected_token):
 def test_parens():
     tokens = list(Lexer("()").generate_tokens())
     assert tokens == [Token(TokenType.LPAREN), Token(TokenType.RPAREN)]
+
+def test_illegal_character_error():
+    with pytest.raises(Exception) as excinfo:
+        tokens = list(Lexer("(I love testing)").generate_tokens())
+    assert excinfo.value.args[0] == "Illegal Character 'I'"
