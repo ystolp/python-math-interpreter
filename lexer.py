@@ -4,7 +4,7 @@ from tokens import Token, TokenType
 WHITESPACE = ' \t\n'
 DIGITS = '0123456789'
 
-OPERATORS = '+-*/()^%$&@~!'
+OPERATORS = '+-*/()^%$&@~!#'
 CHAR_TO_TOKEN_TYPE = {
     '+': TokenType.PLUS,
     '-': TokenType.MINUS,
@@ -19,6 +19,7 @@ CHAR_TO_TOKEN_TYPE = {
     '@': TokenType.AVG,
     '~': TokenType.NEGATION,
     '!': TokenType.FACTORIAL,
+    '#': TokenType.SUM_DIGITS,
 }
 
 class Lexer:
