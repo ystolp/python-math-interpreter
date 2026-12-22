@@ -7,7 +7,8 @@ class NumberNode:
     value: float
 
     def __repr__(self) -> str:
-        return f'{self.value}'
+        return f"{self.value}"
+
 
 @dataclass
 class AddNode:
@@ -15,7 +16,8 @@ class AddNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}+{self.node_b})'
+        return f"({self.node_a}+{self.node_b})"
+
 
 @dataclass
 class SubstructNode:
@@ -23,7 +25,8 @@ class SubstructNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}-{self.node_b})'
+        return f"({self.node_a}-{self.node_b})"
+
 
 @dataclass
 class MultiplyNode:
@@ -31,7 +34,8 @@ class MultiplyNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}*{self.node_b})'
+        return f"({self.node_a}*{self.node_b})"
+
 
 @dataclass
 class DivideNode:
@@ -39,7 +43,8 @@ class DivideNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}/{self.node_b})'
+        return f"({self.node_a}/{self.node_b})"
+
 
 @dataclass
 class PowerNode:
@@ -47,7 +52,8 @@ class PowerNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}^{self.node_b})'
+        return f"({self.node_a}^{self.node_b})"
+
 
 @dataclass
 class ModuloNode:
@@ -55,7 +61,8 @@ class ModuloNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}%{self.node_b})'
+        return f"({self.node_a}%{self.node_b})"
+
 
 @dataclass
 class MaxNode:
@@ -63,7 +70,8 @@ class MaxNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}${self.node_b})'
+        return f"({self.node_a}${self.node_b})"
+
 
 @dataclass
 class MinNode:
@@ -71,7 +79,8 @@ class MinNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}&{self.node_b})'
+        return f"({self.node_a}&{self.node_b})"
+
 
 @dataclass
 class AVGNode:
@@ -79,32 +88,36 @@ class AVGNode:
     node_b: any
 
     def __repr__(self) -> str:
-        return f'({self.node_a}@{self.node_b})'
+        return f"({self.node_a}@{self.node_b})"
+
 
 @dataclass
 class NegationNode:
     node: any
 
     def __repr__(self) -> str:
-        return f'(~{self.node})'
+        return f"(~{self.node})"
+
 
 @dataclass
 class FactorialNode:
     node: any
 
     def __repr__(self) -> str:
-        return f'({self.node}!)'
+        return f"({self.node}!)"
+
 
 @dataclass
 class MinusNode:
     node: any
 
     def __repr__(self) -> str:
-        return f'(-{self.node})'
+        return f"(-{self.node})"
+
 
 @dataclass
 class SumDigitsNode:
     node: any
 
     def __repr__(self) -> str:
-        return f'sum({self.node})'
+        return f"sum({self.node})"

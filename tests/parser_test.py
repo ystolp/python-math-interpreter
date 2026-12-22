@@ -6,12 +6,14 @@ from tokens import Token, TokenType
 def test_empty():
     tokens = []
     node = Parser(tokens).parse()
-    assert node == None
+    assert node is None
+
 
 def test_numbers():
     tokens = [Token(TokenType.NUMBER, 86.7)]
     node = Parser(tokens).parse()
     assert node == NumberNode(86.7)
+
 
 def test_add():
     tokens = [
@@ -23,6 +25,7 @@ def test_add():
     node = Parser(tokens).parse()
     assert node == AddNode(NumberNode(5), NumberNode(8))
 
+
 def test_sub():
     tokens = [
         Token(TokenType.NUMBER, 5),
@@ -32,6 +35,7 @@ def test_sub():
 
     node = Parser(tokens).parse()
     assert node == SubstructNode(NumberNode(5), NumberNode(8))
+
 
 def test_mul():
     tokens = [
@@ -43,6 +47,7 @@ def test_mul():
     node = Parser(tokens).parse()
     assert node == MultiplyNode(NumberNode(5), NumberNode(8))
 
+
 def test_div():
     tokens = [
         Token(TokenType.NUMBER, 5),
@@ -52,6 +57,7 @@ def test_div():
 
     node = Parser(tokens).parse()
     assert node == DivideNode(NumberNode(5), NumberNode(8))
+
 
 def test_pow():
     tokens = [
@@ -63,6 +69,7 @@ def test_pow():
     node = Parser(tokens).parse()
     assert node == PowerNode(NumberNode(5), NumberNode(8))
 
+
 def test_mod():
     tokens = [
         Token(TokenType.NUMBER, 5),
@@ -72,6 +79,7 @@ def test_mod():
 
     node = Parser(tokens).parse()
     assert node == ModuloNode(NumberNode(5), NumberNode(8))
+
 
 def test_max():
     tokens = [
@@ -83,6 +91,7 @@ def test_max():
     node = Parser(tokens).parse()
     assert node == MaxNode(NumberNode(5), NumberNode(8))
 
+
 def test_min():
     tokens = [
         Token(TokenType.NUMBER, 5),
@@ -92,6 +101,7 @@ def test_min():
 
     node = Parser(tokens).parse()
     assert node == MinNode(NumberNode(5), NumberNode(8))
+
 
 def test_avg():
     tokens = [
@@ -103,6 +113,7 @@ def test_avg():
     node = Parser(tokens).parse()
     assert node == AVGNode(NumberNode(5), NumberNode(8))
 
+
 def test_neg():
     tokens = [
         Token(TokenType.NEGATION),
@@ -112,6 +123,7 @@ def test_neg():
     node = Parser(tokens).parse()
     assert node == NegationNode(NumberNode(8))
 
+
 def test_fac():
     tokens = [
         Token(TokenType.NUMBER, 5),
@@ -120,6 +132,7 @@ def test_fac():
 
     node = Parser(tokens).parse()
     assert node == FactorialNode(NumberNode(5))
+
 
 def test_sum_dig():
     tokens = [

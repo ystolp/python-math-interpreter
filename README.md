@@ -1,4 +1,4 @@
-# Python Math Interpreter
+pip# Python Math Interpreter
 
 This is a CLI python math expression interpreter that reads string representing an expression, 
 calculates it according to the operators priority and returns the answer.

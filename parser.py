@@ -4,20 +4,21 @@ from tokens import TokenType
 
 # Maps groups of operators to their priority level
 OPERATORS_TO_LEVEL = {
-    1 : [TokenType.PLUS, TokenType.MINUS],
-    2 : [TokenType.MULTIPLY, TokenType.DIVIDE],
-    3 : [TokenType.POWER],
-    4 : [TokenType.MODULO],
-    5 : [TokenType.MAX, TokenType.MIN, TokenType.AVG],
-    6 : [TokenType.FACTORIAL, TokenType.SUM_DIGITS], # Unary right operators
-    7 : [TokenType.NEGATION, TokenType.MINUS], # Unary left operators
+    1: [TokenType.PLUS, TokenType.MINUS],
+    2: [TokenType.MULTIPLY, TokenType.DIVIDE],
+    3: [TokenType.POWER],
+    4: [TokenType.MODULO],
+    5: [TokenType.MAX, TokenType.MIN, TokenType.AVG],
+    6: [TokenType.FACTORIAL, TokenType.SUM_DIGITS],  # Unary right operators
+    7: [TokenType.NEGATION, TokenType.MINUS],  # Unary left operators
 }
+
 
 class Parser:
     def __init__(self, tokens):
         self.tokens = iter(tokens)
         self.advance()
-        self.in_negation = False # Flag to detect multiple tildas
+        self.in_negation = False  # Flag to detect multiple tildas
 
     def raise_error(self):
         raise Exception("Invalid Syntax")
@@ -42,7 +43,10 @@ class Parser:
     def expr_level_1(self):
         result = self.expr_level_2()
 
-        while self.current_token is not None and self.current_token.type in OPERATORS_TO_LEVEL[1]:
+        while (
+            self.current_token is not None
+            and self.current_token.type in OPERATORS_TO_LEVEL[1]
+        ):
             if self.current_token.type == TokenType.PLUS:
                 self.advance()
                 result = AddNode(result, self.expr_level_2())
@@ -55,7 +59,10 @@ class Parser:
     def expr_level_2(self):
         result = self.expr_level_3()
 
-        while self.current_token is not None and self.current_token.type in OPERATORS_TO_LEVEL[2]:
+        while (
+            self.current_token is not None
+            and self.current_token.type in OPERATORS_TO_LEVEL[2]
+        ):
             if self.current_token.type == TokenType.MULTIPLY:
                 self.advance()
                 result = MultiplyNode(result, self.expr_level_3())
@@ -68,7 +75,10 @@ class Parser:
     def expr_level_3(self):
         result = self.expr_level_4()
 
-        while self.current_token is not None and self.current_token.type in OPERATORS_TO_LEVEL[3]:
+        while (
+            self.current_token is not None
+            and self.current_token.type in OPERATORS_TO_LEVEL[3]
+        ):
             if self.current_token.type == TokenType.POWER:
                 self.advance()
                 result = PowerNode(result, self.expr_level_4())
@@ -78,7 +88,10 @@ class Parser:
     def expr_level_4(self):
         result = self.expr_level_5()
 
-        while self.current_token is not None and self.current_token.type in OPERATORS_TO_LEVEL[4]:
+        while (
+            self.current_token is not None
+            and self.current_token.type in OPERATORS_TO_LEVEL[4]
+        ):
             if self.current_token.type == TokenType.MODULO:
                 self.advance()
                 result = ModuloNode(result, self.expr_level_5())
@@ -88,7 +101,10 @@ class Parser:
     def expr_level_5(self):
         result = self.postfix()
 
-        while self.current_token is not None and self.current_token.type in OPERATORS_TO_LEVEL[5]:
+        while (
+            self.current_token is not None
+            and self.current_token.type in OPERATORS_TO_LEVEL[5]
+        ):
             if self.current_token.type == TokenType.MAX:
                 self.advance()
                 result = MaxNode(result, self.postfix())
@@ -105,7 +121,10 @@ class Parser:
     def postfix(self):
         result = self.prefix()
 
-        while (self.current_token is not None and self.current_token.type in OPERATORS_TO_LEVEL[6]):
+        while (
+            self.current_token is not None
+            and self.current_token.type in OPERATORS_TO_LEVEL[6]
+        ):
             if self.current_token.type == TokenType.FACTORIAL:
                 self.advance()
                 result = FactorialNode(result)
@@ -148,7 +167,10 @@ class Parser:
             self.advance()
             result = self.expr_level_1()
 
-            if self.current_token is None or self.current_token.type != TokenType.RPAREN:
+            if (
+                self.current_token is None
+                or self.current_token.type != TokenType.RPAREN
+            ):
                 self.raise_error()
 
             self.advance()
@@ -159,4 +181,3 @@ class Parser:
             return NumberNode(token.value)
 
         self.raise_error()
-
