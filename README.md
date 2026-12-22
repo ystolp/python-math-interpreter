@@ -44,6 +44,9 @@ calculates it according to the operators priority and returns the answer.
   The priority of the operators can be changed using parentheses like here:
   + 2 + 2 * 2 = 6
   + (2 + 2) * 2 = 8
+  Two operators of the same priority will be addressed from left to right:
+  + 2 * 5 / 4 = 2.5
+  + ~-3! = 6
 
 # Interpretation Lifecycle
 
